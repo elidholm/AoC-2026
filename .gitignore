@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Personal puzzle inputs (AoC asks not to publish them)
+solutions/*/input.txt
