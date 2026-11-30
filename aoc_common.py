@@ -1,0 +1,41 @@
+"""Shared helpers for the AoC 2026 scripts."""
+
+import importlib.util
+import re
+from pathlib import Path
+from types import ModuleType
+
+ROOT = Path(__file__).resolve().parent
+SOLUTIONS = ROOT / "solutions"
+TESTS = ROOT / "test"
+DAYS = range(1, 13)
+
+
+class AocError(Exception):
+    """User-facing error with a helpful message."""
+
+
+def parse_day(value: str) -> str:
+    """Normalize '1', '01' or 'day-01' to 'day-01'."""
+    match = re.fullmatch(r"(?:day-?)?0*(\d+)", value.strip().lower())
+    if not match or int(match.group(1)) not in DAYS:
+        raise AocError(f"invalid day {value!r}: expected {DAYS[0]}-{DAYS[-1]}")
+    return f"day-{int(match.group(1)):02d}"
+
+
+def load_module(path: Path) -> ModuleType:
+    if not path.is_file():
+        raise AocError(f"missing file: {path.relative_to(ROOT)} (run ./new-day.py first?)")
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_solution(day: str, part: int):
+    """Return the solve(input_text) function for the given day and part."""
+    module = load_module(SOLUTIONS / day / f"pt{part}.py")
+    if not callable(getattr(module, "solve", None)):
+        raise AocError(f"solutions/{day}/pt{part}.py does not define solve(input_text)")
+    return module.solve
+
