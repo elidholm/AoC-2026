@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SCRIPTS = ("aoc_common.py", "aoc.py", "new-day.py")
+SCRIPTS = ("aoc_common.py", "aoc.py", "verify.py", "new-day.py")
 
 SYNTHETIC_SOLUTION = "def solve(input_text):\n    return sum(map(int, input_text.split()))\n"
 SYNTHETIC_INPUT = "1 2 3\n"
@@ -91,6 +91,32 @@ class ScriptTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1, args)
             self.assertIn("invalid", result.stderr)
         self.assertEqual(self.run_script("aoc.py", "1").returncode, 2)
+
+    def test_verify_passes_with_correct_expected(self):
+        self.new_day()
+        self.implement(6)
+        result = self.run_script("verify.py", "3", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_verify_fails_with_wrong_expected(self):
+        self.new_day()
+        self.implement(7)
+        result = self.run_script("verify.py", "3", "1")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("AssertionError", result.stderr)
+
+    def test_verify_fails_on_untouched_template(self):
+        self.new_day()
+        result = self.run_script("verify.py", "3", "2")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("EXPECTED is not set", result.stderr)
+
+    def test_verify_rejects_invalid_arguments(self):
+        for args in (("0", "1"), ("1", "3")):
+            result = self.run_script("verify.py", *args)
+            self.assertEqual(result.returncode, 1, args)
+            self.assertIn("invalid", result.stderr)
+        self.assertEqual(self.run_script("verify.py", "1").returncode, 2)
 
 
 if __name__ == "__main__":
