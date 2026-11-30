@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from aoc_common import load_solution  # noqa: E402
+from aoc_common import load_solution
 
 # TODO: paste the example answer from the puzzle description.
 EXPECTED = None

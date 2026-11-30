@@ -31,7 +31,7 @@ class ScriptTests(unittest.TestCase):
         # Run from an unrelated cwd to prove paths resolve relative to the scripts.
         return subprocess.run(
             [sys.executable, str(self.root / name), *args],
-            cwd=tempfile.gettempdir(), capture_output=True, text=True,
+            check=False, cwd=tempfile.gettempdir(), capture_output=True, text=True,
         )
 
     def new_day(self, day="3"):
