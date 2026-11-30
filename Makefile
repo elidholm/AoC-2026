@@ -1,4 +1,4 @@
-.PHONY: fmt lint check test
+.PHONY: fmt fmt-check lint check test ci
 
 DAY_DIRS := $(sort $(dir $(wildcard solutions/day-*/*.py test/day-*/*.py)))
 TEST_DIRS := test/_infra/ $(sort $(dir $(wildcard test/day-*/*.py)))
@@ -6,6 +6,9 @@ TEST_DIRS := test/_infra/ $(sort $(dir $(wildcard test/day-*/*.py)))
 fmt:
 	uv run ruff check --fix .
 	uv run ruff format .
+
+fmt-check:
+	uv run ruff format --check .
 
 lint:
 	uv run ruff check .
@@ -18,3 +21,5 @@ check:
 # Day folders are not importable packages, so each is discovered as its own top-level directory.
 test:
 	@for dir in $(TEST_DIRS); do echo "uv run python -m unittest discover -s $$dir -t $$dir"; uv run python -m unittest discover -s "$$dir" -t "$$dir" || exit 1; done
+
+ci: fmt-check lint check test
