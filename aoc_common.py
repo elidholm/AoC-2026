@@ -32,9 +32,7 @@ def parse_part(value: str) -> int:
 
 def load_module(path: Path) -> ModuleType:
     if not path.is_file():
-        raise AocError(
-            f"missing file: {path.relative_to(ROOT)} (run ./new-day.py first?)"
-        )
+        raise AocError(f"missing file: {path.relative_to(ROOT)} (run ./new-day.py first?)")
     spec = importlib.util.spec_from_file_location(path.stem, path)
     if spec is None or spec.loader is None:
         raise AocError(f"cannot load module from {path}")
@@ -56,7 +54,5 @@ def read_input(path: Path) -> str:
         raise AocError(f"missing file: {path.relative_to(ROOT)}")
     text = path.read_text()
     if not text.strip():
-        raise AocError(
-            f"{path.relative_to(ROOT)} is empty; paste the puzzle input into it"
-        )
+        raise AocError(f"{path.relative_to(ROOT)} is empty; paste the puzzle input into it")
     return text

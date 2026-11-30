@@ -31,7 +31,10 @@ class ScriptTests(unittest.TestCase):
         # Run from an unrelated cwd to prove paths resolve relative to the scripts.
         return subprocess.run(
             [sys.executable, str(self.root / name), *args],
-            check=False, cwd=tempfile.gettempdir(), capture_output=True, text=True,
+            check=False,
+            cwd=tempfile.gettempdir(),
+            capture_output=True,
+            text=True,
         )
 
     def new_day(self, day="3"):
@@ -48,9 +51,14 @@ class ScriptTests(unittest.TestCase):
 
     def test_new_day_creates_layout(self):
         self.new_day("day-3")
-        for rel in ("solutions/day-03/pt1.py", "solutions/day-03/pt2.py",
-                    "solutions/day-03/input.txt", "test/day-03/test_pt1.py",
-                    "test/day-03/test_pt2.py", "test/day-03/example_input.txt"):
+        for rel in (
+            "solutions/day-03/pt1.py",
+            "solutions/day-03/pt2.py",
+            "solutions/day-03/input.txt",
+            "test/day-03/test_pt1.py",
+            "test/day-03/test_pt2.py",
+            "test/day-03/example_input.txt",
+        ):
             self.assertTrue((self.root / rel).is_file(), rel)
 
     def test_new_day_preserves_existing_files(self):

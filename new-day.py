@@ -5,12 +5,12 @@ import sys
 
 from aoc_common import ROOT, SOLUTIONS, TESTS, AocError, parse_day
 
-SOLUTION_TEMPLATE = '''\
+SOLUTION_TEMPLATE = """\
 def solve(input_text: str) -> int | str:
     raise NotImplementedError("{day} part {part} not implemented")
-'''
+"""
 
-TEST_TEMPLATE = '''\
+TEST_TEMPLATE = """\
 import sys
 import unittest
 from pathlib import Path
@@ -37,7 +37,7 @@ class TestExample(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-'''
+"""
 
 
 def main(argv: list[str]) -> int:
