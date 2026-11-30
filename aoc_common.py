@@ -2,8 +2,10 @@
 
 import importlib.util
 import re
+from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
+from typing import cast
 
 ROOT = Path(__file__).resolve().parent
 SOLUTIONS = ROOT / "solutions"
@@ -41,12 +43,12 @@ def load_module(path: Path) -> ModuleType:
     return module
 
 
-def load_solution(day: str, part: int):
+def load_solution(day: str, part: int) -> Callable[[str], int | str]:
     """Return the solve(input_text) function for the given day and part."""
     module = load_module(SOLUTIONS / day / f"pt{part}.py")
     if not callable(getattr(module, "solve", None)):
         raise AocError(f"solutions/{day}/pt{part}.py does not define solve(input_text)")
-    return module.solve
+    return cast(Callable[[str], int | str], module.solve)
 
 
 def read_input(path: Path) -> str:
