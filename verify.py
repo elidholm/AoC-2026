@@ -12,6 +12,14 @@ _log = logging.getLogger(__name__)
 
 
 def main(argv: list[str]) -> int:
+    """Check a solution against its example.
+
+    Args:
+        argv: Command-line arguments (excluding the program name).
+
+    Returns:
+        Exit code (0 for success, nonzero for failure).
+    """
     parser = argparse.ArgumentParser(description="Check a solution against its example.")
     parser.add_argument("day")
     parser.add_argument("part")

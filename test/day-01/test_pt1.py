@@ -12,6 +12,7 @@ EXPECTED = 186276
 
 class TestExample(unittest.TestCase):
     def test_example(self) -> None:
+        """Test the example input for day-01, part 1."""
         if EXPECTED is None:
             self.fail("EXPECTED is not set in test/day-01/test_pt1.py")
         text = (Path(__file__).parent / "example_input.txt").read_text()

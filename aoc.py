@@ -15,10 +15,29 @@ def positive_int(value: str) -> int:
     """Parse a positive integer from a string, for argparse.
 
     Args:
-        value (str): The string to parse.
+        value: The string to parse.
 
     Returns:
-        int: The parsed integer.
+        The parsed integer.
+
+    Raises:
+        argparse.ArgumentTypeError: If the input value is not a positive integer.
+
+    Examples:
+        >>> positive_int("5")
+        5
+        >>> positive_int("0")
+        Traceback (most recent call last):
+            ...
+        argparse.ArgumentTypeError: run count must be at least 1
+        >>> positive_int("-3")
+        Traceback (most recent call last):
+            ...
+        argparse.ArgumentTypeError: run count must be at least 1
+        >>> positive_int("abc")
+        Traceback (most recent call last):
+            ...
+        argparse.ArgumentTypeError: invalid run count: 'abc'
     """
     try:
         count = int(value)
@@ -33,10 +52,10 @@ def main(argv: list[str]) -> int:
     """Run a solution on its puzzle input.
 
     Args:
-        argv (list[str]): Command-line arguments (excluding the program name).
+        argv: Command-line arguments (excluding the program name).
 
     Returns:
-        int: Exit code (0 for success, nonzero for failure).
+        Exit code (0 for success, nonzero for failure).
     """
     parser = argparse.ArgumentParser(description="Run an Advent of Code solution.")
     parser.add_argument("day")

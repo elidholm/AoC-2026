@@ -11,6 +11,17 @@ _log = logging.getLogger(__name__)
 
 SOLUTION_TEMPLATE = """\
 def solve(input_text: str) -> int | str:
+    \"\"\"Solve {day} part {part}.
+
+    Args:
+        input_text: The puzzle input as a string.
+
+    Returns:
+        The solution as an integer or string.
+
+    Raises:
+        NotImplementedError: If the solution is not implemented.
+    \"\"\"
     raise NotImplementedError("{day} part {part} not implemented")
 """
 
@@ -30,6 +41,7 @@ EXPECTED = None
 
 class TestExample(unittest.TestCase):
     def test_example(self) -> None:
+        \"\"\"Test the example input for {day}, part {part}.\"\"\"
         if EXPECTED is None:
             self.fail("EXPECTED is not set in test/{day}/test_pt{part}.py")
         text = (Path(__file__).parent / "example_input.txt").read_text()
@@ -48,10 +60,10 @@ def main(argv: list[str]) -> int:
     """Scaffold a new day.
 
     Args:
-        argv (list[str]): Command-line arguments (excluding the program name).
+        argv: Command-line arguments (excluding the program name).
 
     Returns:
-        int: Exit code (0 for success, nonzero for failure).
+        Exit code (0 for success, nonzero for failure).
     """
     parser = argparse.ArgumentParser(description="Scaffold a new Advent of Code day.")
     parser.add_argument("day")
