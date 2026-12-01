@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Scaffold a new day: ./new-day.py <day>"""
 
+import argparse
+import logging
 import sys
 
-from aoc_common import ROOT, SOLUTIONS, TESTS, AocError, parse_day
+from aoc_common import ROOT, SOLUTIONS, TESTS, AocError, configure_logging, parse_day
+
+_log = logging.getLogger(__name__)
 
 SOLUTION_TEMPLATE = """\
 def solve(input_text: str) -> int | str:
@@ -41,15 +45,27 @@ if __name__ == "__main__":
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 1:
-        print("usage: ./new-day.py <day>", file=sys.stderr)
-        return 2
+    """Scaffold a new day.
+
+    Args:
+        argv (list[str]): Command-line arguments (excluding the program name).
+
+    Returns:
+        int: Exit code (0 for success, nonzero for failure).
+    """
+    parser = argparse.ArgumentParser(description="Scaffold a new Advent of Code day.")
+    parser.add_argument("day")
+    parser.add_argument("-d", "--debug", action="store_true", help="enable debug logging")
+    args = parser.parse_args(argv)
+    configure_logging(args.debug)
+
     try:
-        day = parse_day(argv[0])
-    except AocError as e:
-        print(f"error: {e}", file=sys.stderr)
+        day = parse_day(args.day)
+    except AocError:
+        _log.exception("Error parsing day: %s", args.day)
         return 1
 
+    _log.debug("Scaffolding %s", day)
     files = {
         SOLUTIONS / day / "input.txt": "",
         TESTS / day / "example_input.txt": "",
@@ -61,11 +77,11 @@ def main(argv: list[str]) -> int:
     for path, content in sorted(files.items()):
         rel = path.relative_to(ROOT)
         if path.exists():
-            print(f"exists, skipped: {rel}")
+            _log.info("exists, skipped: %s", rel)
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)
-        print(f"created: {rel}")
+        _log.info("created: %s", rel)
     return 0
 
 

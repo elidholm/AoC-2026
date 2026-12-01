@@ -1,7 +1,9 @@
 """Shared helpers for the AoC 2026 scripts."""
 
 import importlib.util
+import logging
 import re
+import shutil
 from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
@@ -16,6 +18,27 @@ PARTS = (1, 2)
 
 class AocError(Exception):
     """User-facing error with a helpful message."""
+
+
+class TerminalFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        message = super().format(record)
+        location = f"[{record.filename}:{record.lineno}]"
+        width = shutil.get_terminal_size().columns
+        last_line = message.rsplit("\n", 1)[-1]
+        padding = width - len(last_line) - len(location)
+        if padding < 1:
+            return f"{message}\n{location:>{width}}"
+        return f"{message}{' ' * padding}{location}"
+
+
+def configure_logging(debug: bool) -> None:
+    handler = logging.StreamHandler()
+    handler.setFormatter(TerminalFormatter("[%(levelname)s] - %(message)s"))
+    logging.basicConfig(
+        level=logging.DEBUG if debug else logging.INFO,
+        handlers=[handler],
+    )
 
 
 def parse_day(value: str) -> str:

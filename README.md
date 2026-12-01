@@ -18,7 +18,7 @@ Days are `1`–`12`; parts are `1` or `2`. Day arguments may be written `1`, `01
 3. In `test/day-xx/test_ptN.py`, replace `EXPECTED = None` with the example answer from the puzzle text.
 4. Implement `solve` in `solutions/day-xx/ptN.py`.
 5. `./verify.py <day> <part>` runs the example test (nonzero exit on failure).
-6. Paste your personal input into `solutions/day-xx/input.txt` and run `./aoc.py <day> <part>`.
+6. Paste your personal input into `solutions/day-xx/input.txt` and run `./aoc.py <day> <part>`. Add `--benchmark` to time five runs; `-n <count>` sets the number of runs and also enables benchmarking.
 
 Until steps 2–4 are done, `verify.py` fails on purpose.
 
@@ -30,7 +30,9 @@ Each `ptN.py` defines:
 def solve(input_text: str) -> int | str: ...
 ```
 
-It receives the raw file contents. `aoc.py` prints the return value; tests compare `str(solve(...))` with `str(EXPECTED)`.
+It receives the raw file contents. `aoc.py` logs the return value; tests compare `str(solve(...))` with `str(EXPECTED)`.
+
+The local scripts log to stderr, including answers, benchmark results, and errors. Each log record includes a timestamp, level, message, filename, and line number. The filename and line number align to the terminal's right edge (80 columns when unavailable); long messages place the location on a separate right-aligned line. Add `-d` or `--debug` to `aoc.py`, `new-day.py`, or `verify.py` to enable DEBUG logging; the default level is INFO.
 
 ## Infrastructure tests
 
