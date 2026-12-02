@@ -24,6 +24,6 @@ test: doctest
 	@for dir in $(TEST_DIRS); do echo "uv run python -m unittest discover -s $$dir -t $$dir"; uv run python -m unittest discover -s "$$dir" -t "$$dir" || exit 1; done
 
 doctest:
-	uv run python -m doctest $(PYTHON_FILES)
+	@for file in $(PYTHON_FILES); do echo "uv run python -m doctest $$file -v"; uv run python -m doctest "$$file" -v || exit 1; done
 
 ci: fmt-check lint check test
