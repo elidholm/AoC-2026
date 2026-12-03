@@ -8,9 +8,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  ci:
-    runs-on: ubuntu-latest
-    strategy:
+  format-check:
+    name: Check formatting
+    runs-on: &runner ubuntu-latest
+    strategy: &strategy
       fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
@@ -20,4 +21,40 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv sync --locked
-      - run: make ci
+      - run: make fmt-check
+
+  linting:
+    name: Lint code
+    runs-on: *runner
+    strategy: *strategy
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --locked
+      - run: make lint
+
+  type-check:
+    name: Python type checking
+    runs-on: *runner
+    strategy: *strategy
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --locked
+      - run: make check
+
+  unit-tests:
+    name: Python unit tests
+    runs-on: *runner
+    strategy: *strategy
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --locked
+      - run: make test
