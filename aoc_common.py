@@ -77,6 +77,10 @@ def parse_day(value: str) -> str:
         'day-01'
         >>> parse_day("day-01")
         'day-01'
+        >>> parse_day("day-13")
+        Traceback (most recent call last):
+            ...
+        aoc_common.AocError: invalid day 'day-13': expected 1-12
     """
     match = re.fullmatch(r"(?:day-?)?0*(\d+)", value.strip().lower())
     if not match or int(match.group(1)) not in DAYS:
